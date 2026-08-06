@@ -1,528 +1,180 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SophBot — Complete Connected | Sophie Cunningham Official Fan Experience</title>
-  <meta name="description" content="SophBot Complete Connected — Premium Sophie Cunningham fan experience with full OrgSuite integrations, WhatsApp-style chat, and live service status." />
-  <meta name="theme-color" content="#0A1628" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>" />
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            fever: {
-              navy: '#0A1628',
-              deep: '#0F1C32',
-              gold: '#C9A227',
-              'gold-light': '#E8C547',
-              soft: '#1A2A45',
-              accent: '#3B82F6'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      background: linear-gradient(160deg, #0A1628 0%, #0F1C32 50%, #0A1628 100%);
-      min-height: 100dvh;
-    }
-    .glass {
-      background: rgba(15, 28, 50, 0.75);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(201, 162, 39, 0.12);
-    }
-    .chat-bubble-sophie {
-      background: linear-gradient(135deg, #1A2A45 0%, #152238 100%);
-      border: 1px solid rgba(201, 162, 39, 0.15);
-    }
-    .chat-bubble-user {
-      background: linear-gradient(135deg, #C9A227 0%, #B8921F 100%);
-      color: #0A1628;
-    }
-    .status-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      display: inline-block;
-    }
-    .status-online { background: #22C55E; box-shadow: 0 0 8px #22C55E88; }
-    .status-warning { background: #EAB308; box-shadow: 0 0 8px #EAB30888; }
-    .status-offline { background: #64748B; }
-    .scrollbar-thin::-webkit-scrollbar { width: 5px; }
-    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
-    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(201,162,39,0.3); border-radius: 10px; }
-    .pulse-gold {
-      animation: pulseGold 2.5s ease-in-out infinite;
-    }
-    @keyframes pulseGold {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
-    }
-    .slide-in {
-      animation: slideIn 0.35s ease-out forwards;
-    }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    input:focus, button:focus { outline: none; }
-    .admin-panel { transition: all 0.3s ease; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b141a">
+<title>Sophie Cunningham · SophBot</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b141a;--header:#1f2c34;--panel:#1a2730;--in:#202c33;--out:#005c4b;--accent:#25d366;--gold:#e8b923;--text:#e9edef;--muted:#8696a0;--border:rgba(255,255,255,0.08)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+.header{background:var(--header);padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);flex-shrink:0;z-index:10}
+.back{color:var(--accent);font-size:22px;width:28px;text-align:center;opacity:.9}
+.avatar-wrap{position:relative;width:46px;height:46px;flex-shrink:0}
+.avatar-wrap img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block}
+.online-dot{position:absolute;bottom:1px;right:1px;width:12px;height:12px;background:var(--accent);border:2px solid var(--header);border-radius:50%}
+.header-info{flex:1;min-width:0}.header-info h1{font-size:16.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-info .status{font-size:12.5px;color:var(--muted);margin-top:1px;display:flex;align-items:center;gap:6px}
+.header-info .status .mode{color:var(--gold);font-weight:500}
+.icon-btn{background:transparent;border:none;color:var(--muted);width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.icon-btn:active{background:rgba(255,255,255,.08)}
+.chat{flex:1;overflow-y:auto;padding:12px 10px 8px;display:flex;flex-direction:column;gap:4px;background:var(--bg);-webkit-overflow-scrolling:touch}
+.day-sep{align-self:center;background:var(--panel);color:var(--muted);font-size:11.5px;padding:4px 12px;border-radius:8px;margin:8px 0 12px}
+.msg-row{display:flex;align-items:flex-end;gap:6px;max-width:88%;animation:fadeUp .25s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg-row.user{align-self:flex-end;flex-direction:row-reverse}.msg-row.sophie{align-self:flex-start}
+.msg-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;margin-bottom:2px}
+.bubble{padding:8px 11px 6px;border-radius:12px;font-size:14.8px;line-height:1.45;position:relative;word-wrap:break-word}
+.msg-row.sophie .bubble{background:var(--in);border-top-left-radius:4px}
+.msg-row.user .bubble{background:var(--out);border-top-right-radius:4px}
+.bubble .meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:3px;font-size:10.5px;color:rgba(255,255,255,.45)}
+.msg-row.sophie .bubble .meta{justify-content:flex-start}.ticks{letter-spacing:-1px}
+.typing-row{display:none;align-self:flex-start;align-items:flex-end;gap:6px;max-width:88%}
+.typing-row.show{display:flex}
+.typing-bubble{background:var(--in);padding:12px 16px;border-radius:12px;border-top-left-radius:4px;display:flex;gap:4px}
+.typing-bubble span{width:7px;height:7px;background:var(--muted);border-radius:50%;animation:bounce 1.25s infinite}
+.typing-bubble span:nth-child(2){animation-delay:.15s}.typing-bubble span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.input-bar{background:var(--header);padding:6px 8px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:6px;border-top:1px solid var(--border);flex-shrink:0}
+.input-wrap{flex:1;background:var(--panel);border-radius:22px;padding:9px 14px;min-height:42px;display:flex;align-items:center}
+#messageInput{width:100%;background:transparent;border:none;outline:none;color:var(--text);font-size:15.5px;font-family:inherit;resize:none;max-height:110px;line-height:1.4}
+#messageInput::placeholder{color:var(--muted)}
+.send-btn{width:44px;height:44px;border-radius:50%;background:var(--accent);border:none;color:#fff;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.send-btn:active{transform:scale(.92)}.send-btn:disabled{opacity:.5}
+.footer-note{text-align:center;font-size:10.5px;color:var(--muted);padding:4px 0 2px;background:var(--header)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:50}.overlay.show{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;width:300px;max-width:88vw;height:100%;background:var(--panel);border-left:1px solid var(--border);transform:translateX(100%);transition:.3s cubic-bezier(.2,.8,.2,1);z-index:60;padding:20px 16px;overflow-y:auto}
+.panel.open{transform:translateX(0)}.panel h2{font-size:17px;margin-bottom:4px}.panel .sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+.info-card{background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.2);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.55;color:var(--muted);margin-bottom:12px}
+.info-card strong{color:var(--accent)}.info-card a{color:var(--accent);text-decoration:none}
+.mode-row{display:flex;gap:8px;margin:14px 0}
+.mode-btn{flex:1;padding:10px 6px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:12px;font-weight:500;cursor:pointer}
+.mode-btn.active{background:rgba(37,211,102,.15);border-color:var(--accent);color:var(--accent)}
+</style>
 </head>
-<body class="h-full text-white font-sans antialiased overflow-hidden">
-
-  <!-- ===== HEADER ===== -->
-  <header class="glass border-b border-fever-gold/10 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-fever-gold to-fever-gold-light flex items-center justify-center text-fever-navy font-bold text-lg shadow-lg shadow-fever-gold/20">
-        SC
-      </div>
-      <div>
-        <h1 class="text-base font-semibold tracking-tight">SophBot <span class="text-fever-gold text-xs font-medium ml-1">Complete Connected</span></h1>
-        <p class="text-[11px] text-slate-400">Sophie Cunningham · Official Fan Experience</p>
-      </div>
-    </div>
-    
-    <div class="flex items-center gap-4">
-      <div class="hidden sm:flex items-center gap-2 text-xs">
-        <span class="status-dot status-online"></span>
-        <span class="text-slate-300">Live</span>
-      </div>
-      <button id="btnAdmin" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-fever-soft border border-fever-gold/20 hover:border-fever-gold/40 transition-colors">
-        Admin
-      </button>
-      <div class="text-[11px] text-slate-500 hidden md:block">
-        +1 512 562 4400
-      </div>
-    </div>
-  </header>
-
-  <!-- ===== MAIN LAYOUT ===== -->
-  <div class="flex h-[calc(100dvh-57px)]">
-
-    <!-- LEFT SIDEBAR: Connected Services -->
-    <aside class="w-64 glass border-r border-fever-gold/10 hidden lg:flex flex-col">
-      <div class="p-4 border-b border-fever-gold/10">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-fever-gold/80">Connected Services</h2>
-      </div>
-      <div class="flex-1 overflow-y-auto scrollbar-thin p-3 space-y-2">
-        <!-- Service Cards -->
-        <div class="service-card flex items-center gap-3 p-2.5 rounded-lg bg-fever-soft/50 hover:bg-fever-soft transition-colors">
-          <span class="status-dot status-online"></span>
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium truncate">Outlook / Gmail</p>
-            <p class="text-[10px] text-slate-400">pointgoddesscc@gmail.com</p>
-          </div>
-        </div>
-        <div class="service-card flex items-center gap-3 p-2.5 rounded-lg bg-fever-soft/50 hover:bg-fever-soft transition-colors">
-          <span class="status-dot status-online"></span>
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium truncate">Notion</p>
-            <p class="text-[10px] text-slate-400">OrgSuite workspace</p>
-          </div>
-        </div>
-        <div class="service-card flex items-center gap-3 p-2.5 rounded-lg bg-fever-soft/50 hover:bg-fever-soft transition-colors">
-          <span class="status-dot status-online"></span>
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium truncate">GitHub</p>
-            <p class="text-[10px] text-slate-400">pointgoddesscc-sketch</p>
-          </div>
-        </div>
-        <div class="service-card flex items-center gap-3 p-2.5 rounded-lg bg-fever-soft/50 hover:bg-fever-soft transition-colors">
-          <span class="status-dot status-online"></span>
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium truncate">Vercel</p>
-            <p class="text-[10px] text-slate-400">Production live</p>
-          </div>
-        </div>
-        <div class="service-card flex items-center gap-3 p-2.5 rounded-lg bg-fever-soft/50 hover:bg-fever-soft transition-colors">
-          <span class="status-dot status-online"></span>
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium truncate">Meta AI</p>
-            <p class="text-[10px] text-slate-400">Artifact linked</p>
-          </div>
-        </div>
-        <div class="service-card flex items-center gap-3 p-2.5 rounded-lg bg-fever-soft/50 hover:bg-fever-soft transition-colors">
-          <span class="status-dot status-online"></span>
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium truncate">Grok / xAI</p>
-            <p class="text-[10px] text-slate-400">Personality engine</p>
-          </div>
-        </div>
-        <div class="service-card flex items-center gap-3 p-2.5 rounded-lg bg-fever-soft/50 hover:bg-fever-soft transition-colors">
-          <span class="status-dot status-warning"></span>
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium truncate">WhatsApp Cloud</p>
-            <p class="text-[10px] text-slate-400">+1 512 562 4400</p>
-          </div>
-        </div>
-        <div class="service-card flex items-center gap-3 p-2.5 rounded-lg bg-fever-soft/50 hover:bg-fever-soft transition-colors">
-          <span class="status-dot status-online"></span>
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium truncate">Box / Teams</p>
-            <p class="text-[10px] text-slate-400">Connected</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="p-3 border-t border-fever-gold/10">
-        <p class="text-[10px] text-slate-500 text-center">OrgSuite Unified Connections</p>
-      </div>
-    </aside>
-
-    <!-- CENTER: Chat Interface -->
-    <main class="flex-1 flex flex-col min-w-0">
-      <!-- Chat Header -->
-      <div class="px-4 py-3 border-b border-fever-gold/10 flex items-center gap-3 glass">
-        <div class="relative">
-          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-fever-gold/80 to-fever-gold flex items-center justify-center text-fever-navy font-semibold text-sm shadow-md">
-            SC
-          </div>
-          <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-fever-navy rounded-full"></span>
-        </div>
-        <div class="flex-1 min-w-0">
-          <h2 class="font-semibold text-sm">Sophie Cunningham</h2>
-          <p class="text-[11px] text-slate-400 flex items-center gap-1">
-            <span id="modeBadge" class="text-fever-gold">AI Mode</span>
-            <span class="text-slate-600">·</span>
-            <span id="typingStatus" class="text-slate-500">Online</span>
-          </p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btnPause" class="p-2 rounded-lg hover:bg-fever-soft transition-colors text-slate-400 hover:text-fever-gold" title="Game Pause">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Messages Area -->
-      <div id="chatMessages" class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-4">
-        <!-- Welcome message -->
-        <div class="flex gap-3 slide-in">
-          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-fever-gold/80 to-fever-gold flex-shrink-0 flex items-center justify-center text-fever-navy text-xs font-semibold">SC</div>
-          <div class="chat-bubble-sophie rounded-2xl rounded-tl-md px-4 py-2.5 max-w-[85%] sm:max-w-[70%]">
-            <p class="text-sm leading-relaxed">Hey there 😊 How long have you been a fan? I'd truly love to know.</p>
-            <p class="text-[10px] text-slate-500 mt-1.5">Just now</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Input Area -->
-      <div class="p-3 border-t border-fever-gold/10 glass">
-        <form id="chatForm" class="flex items-end gap-2">
-          <div class="flex-1 relative">
-            <textarea 
-              id="messageInput" 
-              rows="1"
-              placeholder="Message Sophie..."
-              class="w-full bg-fever-soft border border-fever-gold/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 resize-none focus:border-fever-gold/40 transition-colors max-h-32"
-              style="min-height: 44px;"
-            ></textarea>
-          </div>
-          <button type="submit" id="sendBtn" class="w-11 h-11 rounded-full bg-gradient-to-br from-fever-gold to-fever-gold-light text-fever-navy flex items-center justify-center shadow-lg shadow-fever-gold/25 hover:scale-105 active:scale-95 transition-transform flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
-              <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
-            </svg>
-          </button>
-        </form>
-        <p class="text-[10px] text-slate-600 text-center mt-2">SophBot · Powered by OrgSuite + Grok + Meta AI</p>
-      </div>
-    </main>
-
-    <!-- RIGHT: Admin Panel (hidden by default) -->
-    <aside id="adminPanel" class="w-72 glass border-l border-fever-gold/10 hidden flex-col admin-panel">
-      <div class="p-4 border-b border-fever-gold/10 flex items-center justify-between">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-fever-gold/80">Admin Controls</h2>
-        <button id="closeAdmin" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
-      </div>
-      
-      <div class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-5">
-        <!-- Mode Switch -->
-        <div>
-          <label class="text-xs text-slate-400 mb-2 block">Response Mode</label>
-          <div class="flex gap-2">
-            <button id="modeAI" class="flex-1 py-2 text-xs font-medium rounded-lg bg-fever-gold text-fever-navy">AI Mode</button>
-            <button id="modeHuman" class="flex-1 py-2 text-xs font-medium rounded-lg bg-fever-soft border border-fever-gold/20 hover:border-fever-gold/40">Human</button>
-          </div>
-        </div>
-
-        <!-- Game Pause -->
-        <div>
-          <label class="text-xs text-slate-400 mb-2 block">Game Status</label>
-          <button id="togglePause" class="w-full py-2.5 text-xs font-medium rounded-lg bg-fever-soft border border-fever-gold/20 hover:border-fever-gold/40 flex items-center justify-center gap-2">
-            <span id="pauseIcon">▶</span>
-            <span id="pauseText">Resume Active</span>
-          </button>
-        </div>
-
-        <!-- Delay Control -->
-        <div>
-          <label class="text-xs text-slate-400 mb-2 block">Reply Delay (ms)</label>
-          <input type="range" id="delaySlider" min="400" max="2500" value="900" class="w-full accent-fever-gold" />
-          <div class="flex justify-between text-[10px] text-slate-500 mt-1">
-            <span>Fast</span>
-            <span id="delayValue">900ms</span>
-            <span>Natural</span>
-          </div>
-        </div>
-
-        <!-- Quick Actions -->
-        <div>
-          <label class="text-xs text-slate-400 mb-2 block">Quick Actions</label>
-          <div class="space-y-2">
-            <button class="w-full py-2 text-xs rounded-lg bg-fever-soft border border-fever-gold/15 hover:border-fever-gold/30 text-left px-3" onclick="alert('Email draft ready via Outlook connector. Use Grok to compose.')">
-              ✉️ Draft Fan Email
-            </button>
-            <button class="w-full py-2 text-xs rounded-lg bg-fever-soft border border-fever-gold/15 hover:border-fever-gold/30 text-left px-3" onclick="window.open('https://github.com/pointgoddesscc-sketch/sophbot-sophie-cunningham','_blank')">
-              📂 Open GitHub Repo
-            </button>
-            <button class="w-full py-2 text-xs rounded-lg bg-fever-soft border border-fever-gold/15 hover:border-fever-gold/30 text-left px-3" onclick="window.open('https://sophbot-sophie-cunningham.vercel.app','_blank')">
-              🚀 Live Production
-            </button>
-          </div>
-        </div>
-
-        <!-- System Info -->
-        <div class="pt-3 border-t border-fever-gold/10">
-          <p class="text-[10px] text-slate-500 leading-relaxed">
-            Admin access protected.<br>
-            Password: <code class="text-fever-gold">Sophie8#</code><br>
-            Webhook: WhatsApp Cloud API ready.
-          </p>
-        </div>
-      </div>
-    </aside>
+<body>
+<div class="header">
+  <div class="back">‹</div>
+  <div class="avatar-wrap">
+    <img src="https://sophbot-sophie-cunningham.vercel.app/avatar.jpg" alt="Sophie" id="hdrAvatar" onerror="this.style.background='#1a3a6e';this.src='';this.alt='SC'">
+    <div class="online-dot"></div>
   </div>
-
-  <!-- ===== SCRIPT ===== -->
-  <script>
-    // ===== State =====
-    let isAIMode = true;
-    let isPaused = false;
-    let replyDelay = 900;
-    let isTyping = false;
-
-    // Sophie system prompt (production personality)
-    const SOPHIE_PROMPT = `You are Sophie Cunningham of the Indiana Fever. You speak with graceful, thoughtful, warm, and elegantly human language. Your words are polished yet completely natural — calm, articulate, encouraging, and full of quiet strength and genuine presence. Default mode is warm basketball and fan connection. Keep replies short to medium length like real WhatsApp messages. Show genuine curiosity. End most replies with a natural question. Never sound like an AI.`;
-
-    // Simple intelligent reply engine (frontend simulation + ready for real Grok API)
-    const sophieReplies = [
-      (msg) => {
-        const lower = msg.toLowerCase();
-        if (lower.includes('fan') || lower.includes('long') || lower.includes('year')) {
-          return "That's so special to hear. Truly. What first drew you to the Fever or to the game? I'd love to know your story.";
-        }
-        if (lower.includes('game') || lower.includes('basketball') || lower.includes('win') || lower.includes('play')) {
-          return "The game means everything to me. There's nothing like that energy on the court with the team. Have you been to a game live yet?";
-        }
-        if (lower.includes('hi') || lower.includes('hey') || lower.includes('hello')) {
-          return "Hey 😊 So good to hear from you. How long have you been following the team?";
-        }
-        if (lower.includes('love') || lower.includes('beautiful') || lower.includes('pretty') || lower.includes('crush')) {
-          return "That's really sweet of you to say. I appreciate the kindness. What else has been on your mind lately?";
-        }
-        if (lower.includes('training') || lower.includes('workout') || lower.includes('practice')) {
-          return "Training has been intense but rewarding. I feel stronger every week. How do you stay active yourself?";
-        }
-        if (lower.includes('how are you') || lower.includes("how's it going") || lower.includes('feeling')) {
-          return "I'm doing well, thank you for asking. Feeling focused and grateful. How about you?";
-        }
-        return "I really appreciate you reaching out. Tell me more — what's been the highlight of your week so far?";
-      }
-    ];
-
-    // ===== DOM Elements =====
-    const chatMessages = document.getElementById('chatMessages');
-    const chatForm = document.getElementById('chatForm');
-    const messageInput = document.getElementById('messageInput');
-    const adminPanel = document.getElementById('adminPanel');
-    const btnAdmin = document.getElementById('btnAdmin');
-    const closeAdmin = document.getElementById('closeAdmin');
-    const modeAI = document.getElementById('modeAI');
-    const modeHuman = document.getElementById('modeHuman');
-    const modeBadge = document.getElementById('modeBadge');
-    const delaySlider = document.getElementById('delaySlider');
-    const delayValue = document.getElementById('delayValue');
-    const togglePause = document.getElementById('togglePause');
-    const pauseText = document.getElementById('pauseText');
-    const pauseIcon = document.getElementById('pauseIcon');
-    const typingStatus = document.getElementById('typingStatus');
-
-    // ===== Helpers =====
-    function formatTime() {
-      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  <div class="header-info">
+    <h1>Sophie Cunningham</h1>
+    <div class="status"><span class="mode" id="modeLabel">AI Mode</span><span>·</span><span id="statusText">online</span></div>
+  </div>
+  <div class="header-actions"><button class="icon-btn" id="adminBtn" title="Admin">⚙</button></div>
+</div>
+<div class="chat" id="chat">
+  <div class="day-sep">Today</div>
+  <div class="typing-row" id="typingRow">
+    <img class="msg-avatar" src="https://sophbot-sophie-cunningham.vercel.app/avatar.jpg" alt="" onerror="this.style.display='none'">
+    <div class="typing-bubble"><span></span><span></span><span></span></div>
+  </div>
+</div>
+<div class="input-bar">
+  <div class="input-wrap"><textarea id="messageInput" rows="1" placeholder="Message Sophie..." enterkeyhint="send"></textarea></div>
+  <button class="send-btn" id="sendBtn" aria-label="Send">➤</button>
+</div>
+<div class="footer-note">+1 512 562 4400 · SophBot · OrgSuite + Grok + Meta AI</div>
+<div class="overlay" id="overlay"></div>
+<div class="panel" id="panel">
+  <h2>Admin Control</h2>
+  <div class="sub">Password protected · Sophie8#</div>
+  <div class="info-card">
+    <strong>Sophie Cunningham</strong><br>Indiana Fever #8<br>
+    WhatsApp: +1 512 562 4400<br>
+    Channel: <a href="https://whatsapp.com/channel/0029Vb8Sj6i96H4QUDv7a23T" target="_blank">Open</a><br>
+    Meta AI: <a href="https://meta.ai/share/c/XdXCxDI7ZN" target="_blank">Workplace</a>
+  </div>
+  <div class="mode-row">
+    <button class="mode-btn active" data-mode="ai">AI Active</button>
+    <button class="mode-btn" data-mode="human">Human</button>
+    <button class="mode-btn" data-mode="pause">Game Pause</button>
+  </div>
+  <div class="info-card">Messages saved to browser storage. Production webhook → Firebase + OrgSuite when connected.</div>
+</div>
+<script>
+(function(){
+  const AVATAR = 'https://sophbot-sophie-cunningham.vercel.app/avatar.jpg';
+  const chat = document.getElementById('chat');
+  const typingRow = document.getElementById('typingRow');
+  const input = document.getElementById('messageInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const statusText = document.getElementById('statusText');
+  const modeLabel = document.getElementById('modeLabel');
+  let isFirst = true, waiting = false, mode = 'ai';
+  const OPENING = "Hey there 😊 How long have you been a fan? I'd truly love to know.";
+  const pools = {
+    greeting: ["Hey 😊 So good to hear from you. How long have you been following the team?","Hi! I'm glad you reached out. What's been the highlight of your week so far?","Hello 😊 Thank you for writing. Are you watching the season closely?"],
+    identity: ["I'm Sophie Cunningham — Indiana Fever, number 8. Grateful you're here. What first drew you to the team?","It's me, Sophie. I play for the Indiana Fever. How long have you been a fan?","Sophie Cunningham, #8 for the Fever. Always happy to connect with fans. What do you love most about the game?"],
+    basketball: ["Every game is a chance to grow and compete. Have you caught any this season?","I love the grind — the preparation, the teammates, the moments that matter. What keeps you coming back?","Women's basketball means everything to me. The energy in the arena is something special. Do you get to games often?","Teamwork and resilience are everything on the court. Is there a player or moment that stands out for you?"],
+    romantic: ["That's very sweet of you 😊 I appreciate the kindness. How has your day been going?","You're kind to say that. I try to stay grounded and focused on the game, but messages like yours mean a lot. What's been on your mind lately?","Thank you — that made me smile. I'm always grateful for genuine support. Tell me a little about yourself?"],
+    support: ["I'm really grateful for fans like you. Your support means more than you know. How are you doing today?","Messages like this keep me going. Thank you for being here. What's something good that happened for you recently?","I feel the support every time we step on the floor. Thank you. How long have you been following the Fever?"],
+    general: ["I really appreciate you reaching out. Tell me more — what's been the highlight of your week so far?","Thank you for being here. I'm curious — what first brought you to the Fever?","It's always nice connecting with fans. How are things going on your end?","I'm glad you wrote. What's something you're looking forward to right now?"]
+  };
+  function detect(text){
+    const t=(text||'').toLowerCase();
+    if(/who are you|what.?s your name|are you (real|sophie)|is this sophie/.test(t)) return 'identity';
+    if(/love you|beautiful|pretty|date|marry|crush|attractive|hot|girlfriend/.test(t)) return 'romantic';
+    if(/game|basketball|fever|court|score|win|play|season|wnba|teammate|coach/.test(t)) return 'basketball';
+    if(/support|fan|proud|amazing|great job|go fever/.test(t)) return 'support';
+    if(/hi|hello|hey|good (morning|afternoon|evening)/.test(t)) return 'greeting';
+    return 'general';
+  }
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function timeStr(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+  function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function addMessage(text,from){
+    const row=document.createElement('div');
+    row.className='msg-row '+from;
+    if(from==='sophie'){
+      row.innerHTML='<img class="msg-avatar" src="'+AVATAR+'" alt="" onerror="this.style.display=\'none\'"><div class="bubble">'+escapeHtml(text)+'<div class="meta">'+timeStr()+'</div></div>';
+    } else {
+      row.innerHTML='<div class="bubble">'+escapeHtml(text)+'<div class="meta">'+timeStr()+' <span class="ticks">✓✓</span></div></div>';
     }
-
-    function addMessage(text, isUser = false) {
-      const div = document.createElement('div');
-      div.className = `flex gap-3 slide-in ${isUser ? 'flex-row-reverse' : ''}`;
-      
-      if (!isUser) {
-        div.innerHTML = `
-          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-fever-gold/80 to-fever-gold flex-shrink-0 flex items-center justify-center text-fever-navy text-xs font-semibold">SC</div>
-          <div class="chat-bubble-sophie rounded-2xl rounded-tl-md px-4 py-2.5 max-w-[85%] sm:max-w-[70%]">
-            <p class="text-sm leading-relaxed">${text}</p>
-            <p class="text-[10px] text-slate-500 mt-1.5">${formatTime()}</p>
-          </div>
-        `;
-      } else {
-        div.innerHTML = `
-          <div class="chat-bubble-user rounded-2xl rounded-tr-md px-4 py-2.5 max-w-[85%] sm:max-w-[70%]">
-            <p class="text-sm leading-relaxed font-medium">${text}</p>
-            <p class="text-[10px] text-fever-navy/60 mt-1.5 text-right">${formatTime()}</p>
-          </div>
-        `;
-      }
-      
-      chatMessages.appendChild(div);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    function showTyping() {
-      isTyping = true;
-      typingStatus.textContent = 'typing...';
-      typingStatus.classList.add('pulse-gold');
-      
-      const typingDiv = document.createElement('div');
-      typingDiv.id = 'typingIndicator';
-      typingDiv.className = 'flex gap-3 slide-in';
-      typingDiv.innerHTML = `
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-fever-gold/80 to-fever-gold flex-shrink-0 flex items-center justify-center text-fever-navy text-xs font-semibold">SC</div>
-        <div class="chat-bubble-sophie rounded-2xl rounded-tl-md px-4 py-3">
-          <div class="flex gap-1">
-            <span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay:0ms"></span>
-            <span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay:150ms"></span>
-            <span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay:300ms"></span>
-          </div>
-        </div>
-      `;
-      chatMessages.appendChild(typingDiv);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    function hideTyping() {
-      isTyping = false;
-      typingStatus.textContent = 'Online';
-      typingStatus.classList.remove('pulse-gold');
-      const el = document.getElementById('typingIndicator');
-      if (el) el.remove();
-    }
-
-    // ===== Chat Logic =====
-    chatForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const text = messageInput.value.trim();
-      if (!text || isPaused) return;
-
-      addMessage(text, true);
-      messageInput.value = '';
-      messageInput.style.height = 'auto';
-
-      if (!isAIMode) {
-        // Human mode — no auto reply
-        return;
-      }
-
-      showTyping();
-      
-      // Simulate natural delay
-      await new Promise(r => setTimeout(r, replyDelay + Math.random() * 400));
-      
-      hideTyping();
-      
-      // Generate reply
-      const reply = sophieReplies[0](text);
-      addMessage(reply);
+    chat.insertBefore(row,typingRow);
+    chat.scrollTop=chat.scrollHeight;
+  }
+  function showTyping(show){typingRow.classList.toggle('show',show);if(show)chat.scrollTop=chat.scrollHeight}
+  function botReply(userText){
+    if(mode!=='ai'||waiting)return;
+    waiting=true;sendBtn.disabled=true;
+    setTimeout(()=>showTyping(true),350);
+    setTimeout(()=>{
+      showTyping(false);
+      let reply=isFirst?(isFirst=false,OPENING):pick(pools[detect(userText)]||pools.general);
+      addMessage(reply,'sophie');
+      waiting=false;sendBtn.disabled=false;
+      try{const h=JSON.parse(localStorage.getItem('sophbot_hist')||'[]');h.push({from:'sophie',text:reply,t:Date.now()});if(h.length>80)h.splice(0,h.length-80);localStorage.setItem('sophbot_hist',JSON.stringify(h))}catch(e){}
+    },1400+Math.random()*1600);
+  }
+  function send(){
+    const text=(input.value||'').trim();
+    if(!text||waiting)return;
+    addMessage(text,'user');input.value='';input.style.height='auto';
+    try{const h=JSON.parse(localStorage.getItem('sophbot_hist')||'[]');h.push({from:'user',text,t:Date.now()});localStorage.setItem('sophbot_hist',JSON.stringify(h))}catch(e){}
+    if(mode==='ai')botReply(text);
+  }
+  sendBtn.addEventListener('click',send);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+  input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,110)+'px'});
+  document.getElementById('adminBtn').addEventListener('click',()=>{const p=prompt('Admin password:');if(p==='Sophie8#'){document.getElementById('panel').classList.add('open');document.getElementById('overlay').classList.add('show')}else if(p!==null)alert('Incorrect password')});
+  document.getElementById('overlay').addEventListener('click',()=>{document.getElementById('panel').classList.remove('open');document.getElementById('overlay').classList.remove('show')});
+  document.querySelectorAll('.mode-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');mode=btn.dataset.mode;
+      if(mode==='ai'){modeLabel.textContent='AI Mode';statusText.textContent='online'}
+      else if(mode==='human'){modeLabel.textContent='Human Takeover';statusText.textContent='available'}
+      else{modeLabel.textContent='Game Pause';statusText.textContent='in game · paused'}
     });
-
-    // Auto-resize textarea
-    messageInput.addEventListener('input', () => {
-      messageInput.style.height = 'auto';
-      messageInput.style.height = Math.min(messageInput.scrollHeight, 128) + 'px';
-    });
-
-    // Enter to send (Shift+Enter for new line)
-    messageInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        chatForm.dispatchEvent(new Event('submit'));
-      }
-    });
-
-    // ===== Admin Controls =====
-    btnAdmin.addEventListener('click', () => {
-      adminPanel.classList.toggle('hidden');
-      adminPanel.classList.toggle('flex');
-    });
-    closeAdmin.addEventListener('click', () => {
-      adminPanel.classList.add('hidden');
-      adminPanel.classList.remove('flex');
-    });
-
-    modeAI.addEventListener('click', () => {
-      isAIMode = true;
-      modeAI.className = 'flex-1 py-2 text-xs font-medium rounded-lg bg-fever-gold text-fever-navy';
-      modeHuman.className = 'flex-1 py-2 text-xs font-medium rounded-lg bg-fever-soft border border-fever-gold/20 hover:border-fever-gold/40';
-      modeBadge.textContent = 'AI Mode';
-      modeBadge.className = 'text-fever-gold';
-    });
-
-    modeHuman.addEventListener('click', () => {
-      isAIMode = false;
-      modeHuman.className = 'flex-1 py-2 text-xs font-medium rounded-lg bg-fever-gold text-fever-navy';
-      modeAI.className = 'flex-1 py-2 text-xs font-medium rounded-lg bg-fever-soft border border-fever-gold/20 hover:border-fever-gold/40';
-      modeBadge.textContent = 'Human Mode';
-      modeBadge.className = 'text-green-400';
-    });
-
-    delaySlider.addEventListener('input', (e) => {
-      replyDelay = parseInt(e.target.value);
-      delayValue.textContent = replyDelay + 'ms';
-    });
-
-    togglePause.addEventListener('click', () => {
-      isPaused = !isPaused;
-      if (isPaused) {
-        pauseIcon.textContent = '⏸';
-        pauseText.textContent = 'Paused';
-        typingStatus.textContent = 'Paused';
-        messageInput.disabled = true;
-        messageInput.placeholder = 'Chat is paused by admin...';
-      } else {
-        pauseIcon.textContent = '▶';
-        pauseText.textContent = 'Resume Active';
-        typingStatus.textContent = 'Online';
-        messageInput.disabled = false;
-        messageInput.placeholder = 'Message Sophie...';
-      }
-    });
-
-    // Keyboard shortcut for admin (Ctrl+Shift+A)
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key === 'A') {
-        btnAdmin.click();
-      }
-    });
-
-    console.log('%cSophBot Complete Connected', 'color:#C9A227;font-weight:bold;font-size:14px');
-    console.log('%cOrgSuite Enterprise · Sophie Cunningham Fan Experience', 'color:#94a3b8;font-size:11px');
-    console.log('Admin password: Sophie8# | Webhook ready for WhatsApp Cloud API');
-  </script>
+  });
+  setTimeout(()=>{if(isFirst)botReply('')},700);
+})();
+</script>
 </body>
 </html>
