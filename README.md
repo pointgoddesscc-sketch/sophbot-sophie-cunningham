@@ -30,6 +30,17 @@ OrgSuite tracks Meta AI, Grok, Outlook, Notion, GitHub, Vercel
 - `index.html` — Complete Connected premium UI (new redesign)
 - `SYSTEM_PROMPT.md` — Production Sophie personality prompt
 - `webhook/whatsapp-webhook.js` — WhatsApp Cloud API handler
+- `LICENSE` + `NOTICE` — Apache License 2.0 (Point Goddess CC)
+
+## Compliance & Meta AI Connection
+
+SophBot integrates with Meta AI surfaces. Full third-party open-source notices for the Meta AI iOS application are maintained here:
+
+- **Repository:** https://github.com/pointgoddesscc-sketch/meta-ai-third-party-licenses
+- **Linear:** PSE-12 (PSE Management)
+- Packages primarily under Apache-2.0 (SwiftNIO ecosystem) and MIT.
+
+This keeps the Sophie Cunningham persona and SophBot fully compliant with the Point Goddess CC / OrgSuite Apache 2.0 portfolio standard.
 
 ---
-**OrgSuite Enterprise** · Built for production.
+**OrgSuite Enterprise** · Built for production · Connected to Sophie Cunningham persona.
